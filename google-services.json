@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1091375089904",
+    "project_id": "job-list2006",
+    "storage_bucket": "job-list2006.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1091375089904:android:17a852c2ab0bda9b219a35",
+        "android_client_info": {
+          "package_name": "com.example.holganza_handson"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCfRNfWOsGuFjCCvTE47GQBdqCAGucT27I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
