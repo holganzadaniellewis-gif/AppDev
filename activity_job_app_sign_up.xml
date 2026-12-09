@@ -33,7 +33,7 @@
                 android:id="@+id/backButton_dlh"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                app:srcCompat="@android:drawable/ic_menu_revert"
+                app:srcCompat="@drawable/outline_arrow_back_24"
                 app:tint="#5A3410" />
 
             <!-- Logo card in top-left corner -->
@@ -138,6 +138,41 @@
                     android:background="@drawable/bg_input_border_dlh"
                     android:hint="name@example.com"
                     android:inputType="textEmailAddress"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:textColor="#241F1A"
+                    android:textColorHint="#5E5247"
+                    android:textSize="14sp" />
+
+            </androidx.cardview.widget.CardView>
+
+            <!-- Contact number -->
+            <TextView
+                android:id="@+id/contactNumberLabel_dlh"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Contact number"
+                android:textColor="#241A12"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/contactNumberCard_dlh"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="10dp"
+                app:cardElevation="0dp">
+
+                <EditText
+                    android:id="@+id/contactNumberInput_dlh"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_input_border_dlh"
+                    android:hint="09XX XXX XXXX"
+                    android:inputType="phone"
                     android:paddingStart="14dp"
                     android:paddingEnd="14dp"
                     android:textColor="#241F1A"
