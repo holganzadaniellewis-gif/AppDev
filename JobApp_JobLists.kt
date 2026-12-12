@@ -2,7 +2,12 @@ package com.example.holganza_handson
 
 import android.graphics.Color
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -10,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlin.random.Random
 
@@ -24,8 +30,11 @@ class JobApp_JobLists : AppCompatActivity() {
             insets
         }
 
-        val vlayout = findViewById<LinearLayout>(R.id.jobListsContainer_dlh)
+        //views variables
+        val vlayout = findViewById<LinearLayout>(R.id.jobListsContainer_grp8)
+        val edtSearch = findViewById<EditText>(R.id.searchJobInput_grp8)
 
+        //color pairs for initials badge
         val badgePalettes = listOf(
             Pair("#DCEAF2", "#2E6F95"),
             Pair("#E3EFE5", "#2F6B3A"),
@@ -34,52 +43,127 @@ class JobApp_JobLists : AppCompatActivity() {
             Pair("#F9E1E1", "#8C3232")
         )
 
+        //store loaded job documents
+        var allJobs = listOf<DocumentSnapshot>()
+
+        //read field safely
+        fun getField(doc: DocumentSnapshot, vararg keys: String): String {
+            for (key in keys) {
+                val direct = doc.getString(key)?.replace('\u00A0', ' ')?.trim()
+                if (!direct.isNullOrEmpty()) return direct
+            }
+            val data = doc.data ?: return ""
+            for ((rawKey, rawVal) in data) {
+                val cleanKey = rawKey.trim().lowercase()
+                if (keys.any { cleanKey == it.lowercase() || cleanKey.contains(it.lowercase()) }) {
+                    val strVal = rawVal?.toString()?.replace('\u00A0', ' ')?.trim()
+                    if (!strVal.isNullOrEmpty()) return strVal
+                }
+            }
+            return ""
+        }
+
+        //normalize spaces and casing
+        fun normalizeText(value: String): String {
+            return value
+                .replace('\u00A0', ' ')
+                .replace("\\s+".toRegex(), " ")
+                .trim()
+                .lowercase()
+        }
+
+        //render filtered job cards
+        fun showJobs(query: String) {
+            vlayout.removeAllViews()
+            val keyword = normalizeText(query)
+
+            val jobsToShow = if (keyword.isEmpty()) {
+                allJobs
+            } else {
+                allJobs.filter { doc ->
+                    val company = normalizeText(getField(doc, "company_name", "company"))
+                    val title = normalizeText(getField(doc, "job_title", "title", "position"))
+                    company.contains(keyword) || title.contains(keyword)
+                }
+            }
+
+            val inflater = LayoutInflater.from(this)
+
+            for (document in jobsToShow) {
+                //initialize
+                val template = inflater.inflate(R.layout.activity_job_app_job_card_details, vlayout, false)
+                template.layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+
+                //variables for textViews and initials card
+                val cardinitials = template.findViewById<CardView>(R.id.companyInitialsCard_grp8)
+                val txtinitials = template.findViewById<TextView>(R.id.companyInitialsText_grp8)
+                val txtjobtitle = template.findViewById<TextView>(R.id.jobOfferTitle_grp8)
+                val txtcompany = template.findViewById<TextView>(R.id.companyNameText_grp8)
+                val txtlocation = template.findViewById<TextView>(R.id.jobLocationText_grp8)
+                val txtdescription = template.findViewById<TextView>(R.id.jobDescriptionText_grp8)
+                val txtsalary = template.findViewById<TextView>(R.id.jobSalaryText_grp8)
+
+                //random color for initials container
+                val palette = badgePalettes[Random.nextInt(badgePalettes.size)]
+                cardinitials.setCardBackgroundColor(Color.parseColor(palette.first))
+                txtinitials.setTextColor(Color.parseColor(palette.second))
+
+                //read fields
+                val companyName = getField(document, "company_name", "company")
+                val jobTitle = getField(document, "job_title", "title", "position")
+                val location = getField(document, "location")
+                val description = getField(document, "description")
+                val salary = getField(document, "salary")
+
+                //build company initials
+                val words = companyName.split("\\s+".toRegex()).filter { it.isNotEmpty() }
+                val initials = when {
+                    words.isEmpty() -> "CN"
+                    words.size == 1 -> words[0].take(2).uppercase()
+                    else -> "${words[0].first()}${words[1].first()}".uppercase()
+                }
+
+                //display
+                txtinitials.text = initials
+                txtjobtitle.text = jobTitle.ifEmpty { "Untitled Position" }
+                txtcompany.text = companyName.ifEmpty { "Unknown Company" }
+                txtlocation.text = location.ifEmpty { "Location not specified" }
+
+                if (description.isEmpty()) {
+                    txtdescription.visibility = View.GONE
+                } else {
+                    txtdescription.visibility = View.VISIBLE
+                    txtdescription.text = description
+                }
+
+                txtsalary.text = salary.ifEmpty { "Salary negotiable" }
+
+                vlayout.addView(template)
+            }
+
+            vlayout.requestLayout()
+        }
+
+        //search bar text listener
+        edtSearch.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                showJobs(s.toString())
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
         //start connection
         val conn = FirebaseFirestore.getInstance()
 
         //query
-        conn.collection("tbl_job_listings").addSnapshotListener { documents, exception ->
-            vlayout.removeAllViews()
-
+        conn.collection("tbl_job_listings").addSnapshotListener { documents, _ ->
             if (documents != null) {
-                for (document in documents) {
-                    //initialize
-                    val inflater = LayoutInflater.from(this)
-                    //template .inflate("from what xml", "to what view", "false")
-                    val template = inflater.inflate(R.layout.activity_job_app_job_card_details, vlayout, false)
-
-                    //variables for textViews and initials card
-                    val cardinitials = template.findViewById<CardView>(R.id.companyInitialsCard_dlh)
-                    val txtinitials = template.findViewById<TextView>(R.id.companyInitialsText_dlh)
-                    val txtjobtitle = template.findViewById<TextView>(R.id.jobOfferTitle_dlh)
-                    val txtcompany = template.findViewById<TextView>(R.id.companyNameText_dlh)
-                    val txtlocation = template.findViewById<TextView>(R.id.jobLocationText_dlh)
-                    val txtdescription = template.findViewById<TextView>(R.id.jobDescriptionText_dlh)
-                    val txtsalary = template.findViewById<TextView>(R.id.jobSalaryText_dlh)
-
-                    //random color for initials container
-                    val palette = badgePalettes[Random.nextInt(badgePalettes.size)]
-                    cardinitials.setCardBackgroundColor(Color.parseColor(palette.first))
-                    txtinitials.setTextColor(Color.parseColor(palette.second))
-
-                    //display
-                    val companyName = document.getString("company_name").orEmpty()
-                    val words = companyName.trim().split("\\s+".toRegex()).filter { it.isNotEmpty() }
-                    val initials = when {
-                        words.isEmpty() -> "CN"
-                        words.size == 1 -> words[0].take(2).uppercase()
-                        else -> "${words[0].first()}${words[1].first()}".uppercase()
-                    }
-
-                    txtinitials.text = initials
-                    txtjobtitle.text = document.getString("job_title")
-                    txtcompany.text = companyName
-                    txtlocation.text = document.getString("location")
-                    txtdescription.text = document.getString("description")
-                    txtsalary.text = document.getString("salary")
-
-                    vlayout.addView(template)
-                }
+                allJobs = documents.documents
+                showJobs(edtSearch.text.toString())
             }
         }
     }
