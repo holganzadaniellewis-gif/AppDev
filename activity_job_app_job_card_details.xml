@@ -12,9 +12,6 @@
         android:id="@+id/jobOfferCard_grp8"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginEnd="20dp"
         app:cardBackgroundColor="#FFFFFF"
         app:cardCornerRadius="12dp"
         app:cardElevation="0dp"
@@ -29,9 +26,9 @@
             android:background="@drawable/bg_input_border_grp8"
             android:orientation="vertical"
             android:paddingStart="16dp"
-            android:paddingTop="16dp"
+            android:paddingTop="14dp"
             android:paddingEnd="16dp"
-            android:paddingBottom="16dp">
+            android:paddingBottom="14dp">
 
             <!-- Top row: Initial badge + Job offer & Company name -->
             <LinearLayout
@@ -96,7 +93,7 @@
                 android:id="@+id/jobLocationRow_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -135,7 +132,7 @@
                 android:id="@+id/jobSalaryText_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:text="Salary"
                 android:textColor="#2F6B3A"
                 android:textSize="14sp"
