@@ -1,6 +1,8 @@
 package com.example.holganza_handson
 
+import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
@@ -12,7 +14,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import android.content.Intent
 
 class JobApp_SignUp : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -26,18 +27,47 @@ class JobApp_SignUp : AppCompatActivity() {
         }
 
         //views variables
-        val imgBack = findViewById<ImageView>(R.id.backButton_dlh)
-        val edtFullName = findViewById<EditText>(R.id.fullNameInput_dlh)
-        val edtEmail = findViewById<EditText>(R.id.emailInput_dlh)
-        val edtContactNumber = findViewById<EditText>(R.id.contactNumberInput_dlh)
-        val edtPassword = findViewById<EditText>(R.id.passwordInput_dlh)
-        val imgTogglePassword = findViewById<ImageView>(R.id.togglePassword_dlh)
-        val edtConfirmPassword = findViewById<EditText>(R.id.confirmPasswordInput_dlh)
-        val imgToggleConfirmPassword = findViewById<ImageView>(R.id.toggleConfirmPassword_dlh)
-        val edtResumeLink = findViewById<EditText>(R.id.resumeLinkInput_dlh)
-        val btnCreateAccount = findViewById<Button>(R.id.createAccountButton_dlh)
-        val txtLogInLink = findViewById<TextView>(R.id.logInLink_dlh)
+        val edtFullName = findViewById<EditText>(R.id.fullNameInput_grp8)
+        val edtEmail = findViewById<EditText>(R.id.emailInput_grp8)
+        val edtContactNumber = findViewById<EditText>(R.id.contactNumberInput_grp8)
+        val edtPassword = findViewById<EditText>(R.id.passwordInput_grp8)
+        val imgTogglePassword = findViewById<ImageView>(R.id.togglePassword_grp8)
+        val edtConfirmPassword = findViewById<EditText>(R.id.confirmPasswordInput_grp8)
+        val imgToggleConfirmPassword = findViewById<ImageView>(R.id.toggleConfirmPassword_grp8)
+        val edtResumeLink = findViewById<EditText>(R.id.resumeLinkInput_grp8)
+        val btnCreateAccount = findViewById<Button>(R.id.createAccountButton_grp8)
+        val txtLogInLink = findViewById<TextView>(R.id.logInLink_grp8)
 
+        var isPasswordVisible = false
+        var isConfirmPasswordVisible = false
+
+        //toggle password visibility
+        imgTogglePassword.setOnClickListener {
+            isPasswordVisible = !isPasswordVisible
+            if (isPasswordVisible) {
+                edtPassword.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            } else {
+                edtPassword.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            }
+            edtPassword.setSelection(edtPassword.text.length)
+        }
+
+        //toggle confirm password visibility
+        imgToggleConfirmPassword.setOnClickListener {
+            isConfirmPasswordVisible = !isConfirmPasswordVisible
+            if (isConfirmPasswordVisible) {
+                edtConfirmPassword.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            } else {
+                edtConfirmPassword.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            }
+            edtConfirmPassword.setSelection(edtConfirmPassword.text.length)
+        }
+
+        //redirect to login when clicked
+        txtLogInLink.setOnClickListener {
+            val intent = Intent(this, JobApp_Login::class.java)
+            startActivity(intent)
+        }
 
         //start authentication connection
         val auth = FirebaseAuth.getInstance()
@@ -68,7 +98,7 @@ class JobApp_SignUp : AppCompatActivity() {
                         //pop up notif
                         Toast.makeText(this, "Account successfully created", Toast.LENGTH_SHORT).show()
 
-                        //logut
+                        //logout
                         auth.signOut()
 
                         //redirect to login
