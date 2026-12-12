@@ -10,11 +10,11 @@
 
     <!-- Gold accent layer sitting just below the rounded bottom of the header -->
     <androidx.cardview.widget.CardView
-        android:id="@+id/headerGoldAccentCard_dlh"
+        android:id="@+id/headerGoldAccentCard_grp8"
         android:layout_width="0dp"
-        android:layout_height="204dp"
+        android:layout_height="150dp"
         app:cardBackgroundColor="#D4A017"
-        app:cardCornerRadius="26dp"
+        app:cardCornerRadius="24dp"
         app:cardElevation="0dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -22,29 +22,29 @@
 
     <!-- Top patterned header block -->
     <androidx.cardview.widget.CardView
-        android:id="@+id/jobHeaderCard_dlh"
+        android:id="@+id/jobHeaderCard_grp8"
         android:layout_width="0dp"
-        android:layout_height="200dp"
+        android:layout_height="146dp"
         app:cardBackgroundColor="#6B4226"
-        app:cardCornerRadius="26dp"
+        app:cardCornerRadius="24dp"
         app:cardElevation="0dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
-            android:id="@+id/jobHeaderContent_dlh"
+            android:id="@+id/jobHeaderContent_grp8"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:background="@drawable/hanapbuhay_background"
             android:orientation="vertical"
             android:paddingStart="24dp"
-            android:paddingTop="32dp"
+            android:paddingTop="24dp"
             android:paddingEnd="24dp"
-            android:paddingBottom="24dp">
+            android:paddingBottom="18dp">
 
             <TextView
-                android:id="@+id/greetingText_dlh"
+                android:id="@+id/greetingText_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Magandang umaga!"
@@ -52,27 +52,27 @@
                 android:textSize="13sp" />
 
             <TextView
-                android:id="@+id/findJobsTitle_dlh"
+                android:id="@+id/findJobsTitle_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="3dp"
                 android:text="Find your next job"
                 android:textColor="#FFFFFF"
-                android:textSize="26sp"
+                android:textSize="24sp"
                 android:textStyle="bold" />
 
-            <!-- Search bar inside header -->
+            <!-- Search bar placed higher with a tighter gap below the title -->
             <androidx.cardview.widget.CardView
-                android:id="@+id/searchJobCard_dlh"
+                android:id="@+id/searchJobCard_grp8"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="18dp"
+                android:layout_height="42dp"
+                android:layout_marginTop="10dp"
                 app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="12dp"
                 app:cardElevation="0dp">
 
                 <LinearLayout
-                    android:id="@+id/searchJobRow_dlh"
+                    android:id="@+id/searchJobRow_grp8"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center_vertical"
@@ -81,15 +81,15 @@
                     android:paddingEnd="14dp">
 
                     <ImageView
-                        android:id="@+id/searchIcon_dlh"
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:id="@+id/searchIcon_grp8"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_marginEnd="10dp"
                         app:srcCompat="@android:drawable/ic_menu_search"
                         app:tint="#5E5247" />
 
                     <EditText
-                        android:id="@+id/searchJobInput_dlh"
+                        android:id="@+id/searchJobInput_grp8"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
@@ -108,30 +108,34 @@
 
     </androidx.cardview.widget.CardView>
 
-    <!-- Cream content area below the header -->
+    <!-- Job list container occupying the full space down to the bottom nav -->
     <ScrollView
-        android:id="@+id/jobListsScrollView_dlh"
+        android:id="@+id/jobListsScrollView_grp8"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:layout_marginTop="0dp"
         android:background="#FBF6EE"
+        android:clipToPadding="false"
         android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@+id/bottomNavCard_dlh"
+        app:layout_constraintBottom_toTopOf="@+id/bottomNavCard_grp8"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/headerGoldAccentCard_dlh">
+        app:layout_constraintTop_toBottomOf="@+id/headerGoldAccentCard_grp8">
 
         <LinearLayout
-            android:id="@+id/jobListsContainer_dlh"
+            android:id="@+id/jobListsContainer_grp8"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="#FBF6EE"
+            android:divider="@drawable/divider_job_card_grp8"
             android:orientation="vertical"
-            android:paddingStart="20dp"
-            android:paddingTop="16dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="20dp">
+            android:paddingStart="18dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="18dp"
+            android:showDividers="middle">
 
-            <!-- Job items can be populated dynamically or added here -->
+            <!-- Dynamic job cards are added here -->
 
         </LinearLayout>
 
@@ -139,7 +143,7 @@
 
     <!-- Bottom navigation bar -->
     <androidx.cardview.widget.CardView
-        android:id="@+id/bottomNavCard_dlh"
+        android:id="@+id/bottomNavCard_grp8"
         android:layout_width="0dp"
         android:layout_height="68dp"
         app:cardBackgroundColor="#FFFFFF"
@@ -150,7 +154,7 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <LinearLayout
-            android:id="@+id/bottomNavRow_dlh"
+            android:id="@+id/bottomNavRow_grp8"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center_vertical"
@@ -158,7 +162,7 @@
 
             <!-- Jobs tab (active) -->
             <LinearLayout
-                android:id="@+id/navJobsTab_dlh"
+                android:id="@+id/navJobsTab_grp8"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
@@ -168,7 +172,7 @@
                 android:orientation="vertical">
 
                 <androidx.cardview.widget.CardView
-                    android:id="@+id/navJobsPill_dlh"
+                    android:id="@+id/navJobsPill_grp8"
                     android:layout_width="56dp"
                     android:layout_height="28dp"
                     app:cardBackgroundColor="#E3EFE5"
@@ -176,7 +180,7 @@
                     app:cardElevation="0dp">
 
                     <ImageView
-                        android:id="@+id/navJobsIcon_dlh"
+                        android:id="@+id/navJobsIcon_grp8"
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:layout_gravity="center"
@@ -186,7 +190,7 @@
                 </androidx.cardview.widget.CardView>
 
                 <TextView
-                    android:id="@+id/navJobsLabel_dlh"
+                    android:id="@+id/navJobsLabel_grp8"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="3dp"
@@ -199,7 +203,7 @@
 
             <!-- Applications tab -->
             <LinearLayout
-                android:id="@+id/navApplicationsTab_dlh"
+                android:id="@+id/navApplicationsTab_grp8"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
@@ -209,14 +213,14 @@
                 android:orientation="vertical">
 
                 <ImageView
-                    android:id="@+id/navApplicationsIcon_dlh"
+                    android:id="@+id/navApplicationsIcon_grp8"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     app:srcCompat="@drawable/outline_docs_24"
                     app:tint="#5E5247" />
 
                 <TextView
-                    android:id="@+id/navApplicationsLabel_dlh"
+                    android:id="@+id/navApplicationsLabel_grp8"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
@@ -228,7 +232,7 @@
 
             <!-- Profile tab -->
             <LinearLayout
-                android:id="@+id/navProfileTab_dlh"
+                android:id="@+id/navProfileTab_grp8"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
@@ -238,14 +242,14 @@
                 android:orientation="vertical">
 
                 <ImageView
-                    android:id="@+id/navProfileIcon_dlh"
+                    android:id="@+id/navProfileIcon_grp8"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     app:srcCompat="@drawable/outline_account_circle_24"
                     app:tint="#5E5247" />
 
                 <TextView
-                    android:id="@+id/navProfileLabel_dlh"
+                    android:id="@+id/navProfileLabel_grp8"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
