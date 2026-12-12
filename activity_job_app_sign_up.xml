@@ -9,7 +9,7 @@
     tools:context=".JobApp_SignUp">
 
     <ScrollView
-        android:id="@+id/signUpScrollView_dlh"
+        android:id="@+id/signUpScrollView_grp8"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:fillViewport="true"
@@ -19,7 +19,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
-            android:id="@+id/signUpContainer_dlh"
+            android:id="@+id/signUpContainer_grp8"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -28,17 +28,9 @@
             android:paddingEnd="24dp"
             android:paddingBottom="28dp">
 
-            <!-- Back arrow -->
-            <ImageView
-                android:id="@+id/backButton_dlh"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                app:srcCompat="@drawable/outline_arrow_back_24"
-                app:tint="#5A3410" />
-
             <!-- Logo card in top-left corner -->
             <androidx.cardview.widget.CardView
-                android:id="@+id/logoCard_dlh"
+                android:id="@+id/logoCard_grp8"
                 android:layout_width="52dp"
                 android:layout_height="52dp"
                 android:layout_marginTop="16dp"
@@ -47,7 +39,7 @@
                 app:cardElevation="0dp">
 
                 <ImageView
-                    android:id="@+id/hanapbuhayLogo_dlh"
+                    android:id="@+id/hanapbuhayLogo_grp8"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:padding="6dp"
@@ -58,7 +50,7 @@
 
             <!-- Heading and subtitle -->
             <TextView
-                android:id="@+id/createAccountTitle_dlh"
+                android:id="@+id/createAccountTitle_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -68,7 +60,7 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/createAccountSubtitle_dlh"
+                android:id="@+id/createAccountSubtitle_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
@@ -78,7 +70,7 @@
 
             <!-- Full name -->
             <TextView
-                android:id="@+id/fullNameLabel_dlh"
+                android:id="@+id/fullNameLabel_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
@@ -88,19 +80,19 @@
                 android:textStyle="bold" />
 
             <androidx.cardview.widget.CardView
-                android:id="@+id/fullNameCard_dlh"
+                android:id="@+id/fullNameCard_grp8"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="42dp"
                 android:layout_marginTop="6dp"
                 app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="10dp"
                 app:cardElevation="0dp">
 
                 <EditText
-                    android:id="@+id/fullNameInput_dlh"
+                    android:id="@+id/fullNameInput_grp8"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_input_border_dlh"
+                    android:background="@drawable/bg_input_border_grp8"
                     android:hint="Enter your full name"
                     android:inputType="textPersonName"
                     android:paddingStart="14dp"
@@ -113,7 +105,7 @@
 
             <!-- Email -->
             <TextView
-                android:id="@+id/emailLabel_dlh"
+                android:id="@+id/emailLabel_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
@@ -123,19 +115,19 @@
                 android:textStyle="bold" />
 
             <androidx.cardview.widget.CardView
-                android:id="@+id/emailCard_dlh"
+                android:id="@+id/emailCard_grp8"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="42dp"
                 android:layout_marginTop="6dp"
                 app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="10dp"
                 app:cardElevation="0dp">
 
                 <EditText
-                    android:id="@+id/emailInput_dlh"
+                    android:id="@+id/emailInput_grp8"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_input_border_dlh"
+                    android:background="@drawable/bg_input_border_grp8"
                     android:hint="name@example.com"
                     android:inputType="textEmailAddress"
                     android:paddingStart="14dp"
@@ -148,7 +140,7 @@
 
             <!-- Contact number -->
             <TextView
-                android:id="@+id/contactNumberLabel_dlh"
+                android:id="@+id/contactNumberLabel_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
@@ -158,19 +150,19 @@
                 android:textStyle="bold" />
 
             <androidx.cardview.widget.CardView
-                android:id="@+id/contactNumberCard_dlh"
+                android:id="@+id/contactNumberCard_grp8"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="42dp"
                 android:layout_marginTop="6dp"
                 app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="10dp"
                 app:cardElevation="0dp">
 
                 <EditText
-                    android:id="@+id/contactNumberInput_dlh"
+                    android:id="@+id/contactNumberInput_grp8"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_input_border_dlh"
+                    android:background="@drawable/bg_input_border_grp8"
                     android:hint="09XX XXX XXXX"
                     android:inputType="phone"
                     android:paddingStart="14dp"
@@ -183,7 +175,7 @@
 
             <!-- Password -->
             <TextView
-                android:id="@+id/passwordLabel_dlh"
+                android:id="@+id/passwordLabel_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
@@ -193,26 +185,26 @@
                 android:textStyle="bold" />
 
             <androidx.cardview.widget.CardView
-                android:id="@+id/passwordCard_dlh"
+                android:id="@+id/passwordCard_grp8"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="42dp"
                 android:layout_marginTop="6dp"
                 app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="10dp"
                 app:cardElevation="0dp">
 
                 <LinearLayout
-                    android:id="@+id/passwordRow_dlh"
+                    android:id="@+id/passwordRow_grp8"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_input_border_dlh"
+                    android:background="@drawable/bg_input_border_grp8"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingStart="14dp"
                     android:paddingEnd="12dp">
 
                     <EditText
-                        android:id="@+id/passwordInput_dlh"
+                        android:id="@+id/passwordInput_grp8"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
@@ -224,7 +216,7 @@
                         android:textSize="14sp" />
 
                     <ImageView
-                        android:id="@+id/togglePassword_dlh"
+                        android:id="@+id/togglePassword_grp8"
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         app:srcCompat="@android:drawable/ic_menu_view"
@@ -235,7 +227,7 @@
             </androidx.cardview.widget.CardView>
 
             <TextView
-                android:id="@+id/passwordHintText_dlh"
+                android:id="@+id/passwordHintText_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
@@ -245,7 +237,7 @@
 
             <!-- Confirm password -->
             <TextView
-                android:id="@+id/confirmPasswordLabel_dlh"
+                android:id="@+id/confirmPasswordLabel_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
@@ -255,26 +247,26 @@
                 android:textStyle="bold" />
 
             <androidx.cardview.widget.CardView
-                android:id="@+id/confirmPasswordCard_dlh"
+                android:id="@+id/confirmPasswordCard_grp8"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="42dp"
                 android:layout_marginTop="6dp"
                 app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="10dp"
                 app:cardElevation="0dp">
 
                 <LinearLayout
-                    android:id="@+id/confirmPasswordRow_dlh"
+                    android:id="@+id/confirmPasswordRow_grp8"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_input_border_dlh"
+                    android:background="@drawable/bg_input_border_grp8"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingStart="14dp"
                     android:paddingEnd="12dp">
 
                     <EditText
-                        android:id="@+id/confirmPasswordInput_dlh"
+                        android:id="@+id/confirmPasswordInput_grp8"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
@@ -286,7 +278,7 @@
                         android:textSize="14sp" />
 
                     <ImageView
-                        android:id="@+id/toggleConfirmPassword_dlh"
+                        android:id="@+id/toggleConfirmPassword_grp8"
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         app:srcCompat="@android:drawable/ic_menu_view"
@@ -298,7 +290,7 @@
 
             <!-- Resume link -->
             <TextView
-                android:id="@+id/resumeLinkLabel_dlh"
+                android:id="@+id/resumeLinkLabel_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
@@ -308,26 +300,26 @@
                 android:textStyle="bold" />
 
             <androidx.cardview.widget.CardView
-                android:id="@+id/resumeLinkCard_dlh"
+                android:id="@+id/resumeLinkCard_grp8"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="42dp"
                 android:layout_marginTop="6dp"
                 app:cardBackgroundColor="#FFFFFF"
                 app:cardCornerRadius="10dp"
                 app:cardElevation="0dp">
 
                 <LinearLayout
-                    android:id="@+id/resumeLinkRow_dlh"
+                    android:id="@+id/resumeLinkRow_grp8"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_input_border_dlh"
+                    android:background="@drawable/bg_input_border_grp8"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
                     android:paddingStart="14dp"
                     android:paddingEnd="14dp">
 
                     <ImageView
-                        android:id="@+id/linkIcon_dlh"
+                        android:id="@+id/linkIcon_grp8"
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:layout_marginEnd="8dp"
@@ -335,7 +327,7 @@
                         app:tint="#5E5247" />
 
                     <EditText
-                        android:id="@+id/resumeLinkInput_dlh"
+                        android:id="@+id/resumeLinkInput_grp8"
                         android:layout_width="0dp"
                         android:layout_height="match_parent"
                         android:layout_weight="1"
@@ -351,7 +343,7 @@
             </androidx.cardview.widget.CardView>
 
             <TextView
-                android:id="@+id/resumeLinkHelper_dlh"
+                android:id="@+id/resumeLinkHelper_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
@@ -361,7 +353,7 @@
 
             <!-- Create account button -->
             <Button
-                android:id="@+id/createAccountButton_dlh"
+                android:id="@+id/createAccountButton_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:layout_marginTop="24dp"
@@ -375,7 +367,7 @@
 
             <!-- Footer prompt -->
             <LinearLayout
-                android:id="@+id/loginPromptRow_dlh"
+                android:id="@+id/loginPromptRow_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
@@ -383,7 +375,7 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/alreadyHaveAccountText_dlh"
+                    android:id="@+id/alreadyHaveAccountText_grp8"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Already have an account? "
@@ -391,7 +383,7 @@
                     android:textSize="13sp" />
 
                 <TextView
-                    android:id="@+id/logInLink_dlh"
+                    android:id="@+id/logInLink_grp8"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Log in"
