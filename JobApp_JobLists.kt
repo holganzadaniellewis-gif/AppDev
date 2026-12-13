@@ -1,5 +1,6 @@
 package com.example.holganza_handson
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
@@ -33,6 +34,13 @@ class JobApp_JobLists : AppCompatActivity() {
         //views variables
         val vlayout = findViewById<LinearLayout>(R.id.jobListsContainer_grp8)
         val edtSearch = findViewById<EditText>(R.id.searchJobInput_grp8)
+        val tabProfile = findViewById<LinearLayout>(R.id.navProfileTab_grp8)
+
+        //redirect to profile page when Profile tab is clicked
+        tabProfile.setOnClickListener {
+            val intent = Intent(this, JobApp_UserProfile::class.java)
+            startActivity(intent)
+        }
 
         //color pairs for initials badge
         val badgePalettes = listOf(
@@ -97,7 +105,8 @@ class JobApp_JobLists : AppCompatActivity() {
                     ViewGroup.LayoutParams.WRAP_CONTENT
                 )
 
-                //variables for textViews and initials card
+                //variables for card, textViews, and initials badge
+                val cardOffer = template.findViewById<CardView>(R.id.jobOfferCard_grp8)
                 val cardinitials = template.findViewById<CardView>(R.id.companyInitialsCard_grp8)
                 val txtinitials = template.findViewById<TextView>(R.id.companyInitialsText_grp8)
                 val txtjobtitle = template.findViewById<TextView>(R.id.jobOfferTitle_grp8)
@@ -112,11 +121,16 @@ class JobApp_JobLists : AppCompatActivity() {
                 txtinitials.setTextColor(Color.parseColor(palette.second))
 
                 //read fields
+                val jobId = getField(document, "job_id").ifEmpty { document.id }
                 val companyName = getField(document, "company_name", "company")
                 val jobTitle = getField(document, "job_title", "title", "position")
                 val location = getField(document, "location")
                 val description = getField(document, "description")
                 val salary = getField(document, "salary")
+                val requirements = (document.get("requirements") as? List<*>)
+                    ?.mapNotNull { it?.toString()?.replace("\"", "")?.trim() }
+                    ?.filter { it.isNotEmpty() }
+                    ?: emptyList()
 
                 //build company initials
                 val words = companyName.split("\\s+".toRegex()).filter { it.isNotEmpty() }
@@ -140,6 +154,24 @@ class JobApp_JobLists : AppCompatActivity() {
                 }
 
                 txtsalary.text = salary.ifEmpty { "Salary negotiable" }
+
+                //open JobApp_JobInfo when card is clicked
+                val openJobInfo = View.OnClickListener {
+                    val intent = Intent(this, JobApp_JobInfo::class.java).apply {
+                        putExtra("doc_id", document.id)
+                        putExtra("job_id", jobId)
+                        putExtra("company_name", companyName)
+                        putExtra("job_title", jobTitle)
+                        putExtra("location", location)
+                        putExtra("description", description)
+                        putExtra("salary", salary)
+                        putStringArrayListExtra("requirements", ArrayList(requirements))
+                    }
+                    startActivity(intent)
+                }
+
+                cardOffer?.setOnClickListener(openJobInfo)
+                template.setOnClickListener(openJobInfo)
 
                 vlayout.addView(template)
             }
