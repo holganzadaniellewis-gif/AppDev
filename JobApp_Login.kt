@@ -35,6 +35,7 @@ class JobApp_Login : AppCompatActivity() {
         val btnGoogleSignIn = findViewById<LinearLayout>(R.id.googleSignInButton_grp8)
         val txtCreateOne = findViewById<TextView>(R.id.createOneLink_grp8)
 
+        val passwordTypeface = edtPassword.typeface
         var isPasswordVisible = false
 
         //toggle password visibility
@@ -45,6 +46,7 @@ class JobApp_Login : AppCompatActivity() {
             } else {
                 edtPassword.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             }
+            edtPassword.typeface = passwordTypeface
             edtPassword.setSelection(edtPassword.text.length)
         }
 
@@ -61,6 +63,18 @@ class JobApp_Login : AppCompatActivity() {
             //user inputs
             val emailsn = edtEmail.text.toString().trim()
             val passwordsn = edtPassword.text.toString()
+
+            //check empty fields
+            if (emailsn.isEmpty() || passwordsn.isEmpty()) {
+                if (emailsn.isEmpty()) {
+                    edtEmail.error = "Email is required"
+                }
+                if (passwordsn.isEmpty()) {
+                    edtPassword.error = "Password is required"
+                }
+                Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
             auth.signInWithEmailAndPassword(emailsn, passwordsn)
                 .addOnSuccessListener {
