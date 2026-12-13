@@ -54,16 +54,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:fontFamily="@font/poppins_bold"
                 android:text="Create your account"
                 android:textColor="#241A12"
-                android:textSize="26sp"
-                android:textStyle="bold" />
+                android:textSize="26sp" />
 
             <TextView
                 android:id="@+id/createAccountSubtitle_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
+                android:fontFamily="@font/lato_regular"
                 android:text="Sign up to apply for jobs and track your applications."
                 android:textColor="#7A736B"
                 android:textSize="13sp" />
@@ -74,10 +75,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
+                android:fontFamily="@font/lato_bold"
                 android:text="Full name"
                 android:textColor="#241A12"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:textSize="13sp" />
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/fullNameCard_grp8"
@@ -93,6 +94,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_input_border_grp8"
+                    android:fontFamily="@font/lato_regular"
                     android:hint="Enter your full name"
                     android:inputType="textPersonName"
                     android:paddingStart="14dp"
@@ -109,10 +111,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
+                android:fontFamily="@font/lato_bold"
                 android:text="Email"
                 android:textColor="#241A12"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:textSize="13sp" />
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/emailCard_grp8"
@@ -128,6 +130,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_input_border_grp8"
+                    android:fontFamily="@font/lato_regular"
                     android:hint="name@example.com"
                     android:inputType="textEmailAddress"
                     android:paddingStart="14dp"
@@ -144,10 +147,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
+                android:fontFamily="@font/lato_bold"
                 android:text="Contact number"
                 android:textColor="#241A12"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:textSize="13sp" />
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/contactNumberCard_grp8"
@@ -163,6 +166,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:background="@drawable/bg_input_border_grp8"
+                    android:fontFamily="@font/lato_regular"
                     android:hint="09XX XXX XXXX"
                     android:inputType="phone"
                     android:paddingStart="14dp"
@@ -179,10 +183,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
+                android:fontFamily="@font/lato_bold"
                 android:text="Password"
                 android:textColor="#241A12"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:textSize="13sp" />
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/passwordCard_grp8"
@@ -209,6 +213,7 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:background="@android:color/transparent"
+                        android:fontFamily="@font/lato_regular"
                         android:hint="Create a password"
                         android:inputType="textPassword"
                         android:textColor="#241F1A"
@@ -231,6 +236,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
+                android:fontFamily="@font/lato_regular"
                 android:text="At least 8 characters, with a number and a symbol."
                 android:textColor="#7A736B"
                 android:textSize="11sp" />
@@ -241,10 +247,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
+                android:fontFamily="@font/lato_bold"
                 android:text="Confirm password"
                 android:textColor="#241A12"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:textSize="13sp" />
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/confirmPasswordCard_grp8"
@@ -271,6 +277,7 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:background="@android:color/transparent"
+                        android:fontFamily="@font/lato_regular"
                         android:hint="Re-enter your password"
                         android:inputType="textPassword"
                         android:textColor="#241F1A"
@@ -294,10 +301,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
+                android:fontFamily="@font/lato_bold"
                 android:text="Resume link"
                 android:textColor="#241A12"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:textSize="13sp" />
 
             <androidx.cardview.widget.CardView
                 android:id="@+id/resumeLinkCard_grp8"
@@ -332,6 +339,7 @@
                         android:layout_height="match_parent"
                         android:layout_weight="1"
                         android:background="@android:color/transparent"
+                        android:fontFamily="@font/lato_regular"
                         android:hint="https://"
                         android:inputType="textUri"
                         android:textColor="#241F1A"
@@ -347,6 +355,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
+                android:fontFamily="@font/lato_regular"
                 android:text="Google Drive, Dropbox or LinkedIn. Anyone with the link must be able to view it."
                 android:textColor="#7A736B"
                 android:textSize="11sp" />
@@ -358,11 +367,11 @@
                 android:layout_height="52dp"
                 android:layout_marginTop="24dp"
                 android:backgroundTint="#6B4226"
+                android:fontFamily="@font/poppins_semibold"
                 android:text="Create account"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="15sp"
-                android:textStyle="bold"
                 app:cornerRadius="26dp" />
 
             <!-- Footer prompt -->
@@ -378,6 +387,7 @@
                     android:id="@+id/alreadyHaveAccountText_grp8"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato_regular"
                     android:text="Already have an account? "
                     android:textColor="#7A736B"
                     android:textSize="13sp" />
@@ -386,10 +396,10 @@
                     android:id="@+id/logInLink_grp8"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato_bold"
                     android:text="Log in"
                     android:textColor="#2F6B3A"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textSize="13sp" />
 
             </LinearLayout>
 
