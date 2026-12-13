@@ -26,6 +26,15 @@ class JobApp_SignUp : AppCompatActivity() {
             insets
         }
 
+        //show splash when signup opens
+        val showSplash = intent.getBooleanExtra("show_splash", true)
+        if (showSplash) {
+            val splashIntent = Intent(this, JobApp_Splash::class.java).apply {
+                putExtra("target_activity", "signup")
+            }
+            startActivity(splashIntent)
+        }
+
         //views variables
         val edtFullName = findViewById<EditText>(R.id.fullNameInput_grp8)
         val edtEmail = findViewById<EditText>(R.id.emailInput_grp8)
@@ -38,6 +47,9 @@ class JobApp_SignUp : AppCompatActivity() {
         val btnCreateAccount = findViewById<Button>(R.id.createAccountButton_grp8)
         val txtLogInLink = findViewById<TextView>(R.id.logInLink_grp8)
 
+        val passwordTypeface = edtPassword.typeface
+        val confirmPasswordTypeface = edtConfirmPassword.typeface
+
         var isPasswordVisible = false
         var isConfirmPasswordVisible = false
 
@@ -49,6 +61,7 @@ class JobApp_SignUp : AppCompatActivity() {
             } else {
                 edtPassword.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             }
+            edtPassword.typeface = passwordTypeface
             edtPassword.setSelection(edtPassword.text.length)
         }
 
@@ -60,6 +73,7 @@ class JobApp_SignUp : AppCompatActivity() {
             } else {
                 edtConfirmPassword.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             }
+            edtConfirmPassword.typeface = confirmPasswordTypeface
             edtConfirmPassword.setSelection(edtConfirmPassword.text.length)
         }
 
