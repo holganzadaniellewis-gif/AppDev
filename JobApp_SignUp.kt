@@ -3,6 +3,7 @@ package com.example.holganza_handson
 import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
+import android.util.Patterns
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
@@ -24,15 +25,6 @@ class JobApp_SignUp : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
-        }
-
-        //show splash when signup opens
-        val showSplash = intent.getBooleanExtra("show_splash", true)
-        if (showSplash) {
-            val splashIntent = Intent(this, JobApp_Splash::class.java).apply {
-                putExtra("target_activity", "signup")
-            }
-            startActivity(splashIntent)
         }
 
         //views variables
@@ -87,12 +79,104 @@ class JobApp_SignUp : AppCompatActivity() {
         val auth = FirebaseAuth.getInstance()
         val conn = FirebaseFirestore.getInstance()
 
+        fun isValidResumeUrl(link: String): Boolean {
+            val normalized = if (link.startsWith("http://", true) || link.startsWith("https://", true)) {
+                link
+            } else {
+                "https://$link"
+            }
+            return Patterns.WEB_URL.matcher(normalized).matches()
+        }
+
         btnCreateAccount.setOnClickListener {
+            //clear previous errors
+            edtFullName.error = null
+            edtEmail.error = null
+            edtContactNumber.error = null
+            edtPassword.error = null
+            edtConfirmPassword.error = null
+            edtResumeLink.error = null
+
             //user input
             val fullname = edtFullName.text.toString().trim()
             val email = edtEmail.text.toString().trim()
             val contact = edtContactNumber.text.toString().trim()
             val password = edtPassword.text.toString()
+            val confirmPassword = edtConfirmPassword.text.toString()
+            val rawResumeLink = edtResumeLink.text.toString().trim()
+
+            var hasError = false
+
+            if (fullname.isEmpty()) {
+                edtFullName.error = "Full name is required"
+                if (!hasError) edtFullName.requestFocus()
+                hasError = true
+            } else if (fullname.length < 2) {
+                edtFullName.error = "Enter at least 2 characters"
+                if (!hasError) edtFullName.requestFocus()
+                hasError = true
+            }
+
+            if (email.isEmpty()) {
+                edtEmail.error = "Email is required"
+                if (!hasError) edtEmail.requestFocus()
+                hasError = true
+            } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                edtEmail.error = "Enter a valid email address"
+                if (!hasError) edtEmail.requestFocus()
+                hasError = true
+            }
+
+            val digitsOnlyContact = contact.filter { it.isDigit() }
+            if (contact.isEmpty()) {
+                edtContactNumber.error = "Contact number is required"
+                if (!hasError) edtContactNumber.requestFocus()
+                hasError = true
+            } else if (digitsOnlyContact.length < 10 || digitsOnlyContact.length > 13) {
+                edtContactNumber.error = "Enter a valid contact number"
+                if (!hasError) edtContactNumber.requestFocus()
+                hasError = true
+            }
+
+            if (password.isEmpty()) {
+                edtPassword.error = "Password is required"
+                if (!hasError) edtPassword.requestFocus()
+                hasError = true
+            } else if (password.length < 6) {
+                edtPassword.error = "Password must be at least 6 characters"
+                if (!hasError) edtPassword.requestFocus()
+                hasError = true
+            }
+
+            if (confirmPassword.isEmpty()) {
+                edtConfirmPassword.error = "Confirm your password"
+                if (!hasError) edtConfirmPassword.requestFocus()
+                hasError = true
+            } else if (password != confirmPassword) {
+                edtConfirmPassword.error = "Passwords do not match"
+                if (!hasError) edtConfirmPassword.requestFocus()
+                hasError = true
+            }
+
+            val resumeLink = if (rawResumeLink.isEmpty()) {
+                ""
+            } else if (!isValidResumeUrl(rawResumeLink)) {
+                edtResumeLink.error = "Enter a valid resume link (e.g. drive.google.com/...)"
+                if (!hasError) edtResumeLink.requestFocus()
+                hasError = true
+                rawResumeLink
+            } else if (rawResumeLink.startsWith("http://", true) || rawResumeLink.startsWith("https://", true)) {
+                rawResumeLink
+            } else {
+                "https://$rawResumeLink"
+            }
+
+            if (hasError) {
+                Toast.makeText(this, "Please fix the highlighted fields", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            btnCreateAccount.isEnabled = false
 
             auth.createUserWithEmailAndPassword(email, password)
                 .addOnSuccessListener { result ->
@@ -106,7 +190,7 @@ class JobApp_SignUp : AppCompatActivity() {
                             "fullname" to fullname,
                             "contact_number" to contact,
                             "email" to email,
-                            "role" to "User"
+                            "resume_link" to resumeLink
                         )
                     ).addOnSuccessListener {
                         //pop up notif
@@ -118,7 +202,15 @@ class JobApp_SignUp : AppCompatActivity() {
                         //redirect to login
                         val intent = Intent(this, JobApp_Login::class.java)
                         startActivity(intent)
+                        finish()
+                    }.addOnFailureListener { e ->
+                        btnCreateAccount.isEnabled = true
+                        Toast.makeText(this, "Failed to save profile: ${e.message}", Toast.LENGTH_SHORT).show()
                     }
+                }
+                .addOnFailureListener { e ->
+                    btnCreateAccount.isEnabled = true
+                    Toast.makeText(this, "Sign up failed: ${e.message}", Toast.LENGTH_SHORT).show()
                 }
         }
     }
