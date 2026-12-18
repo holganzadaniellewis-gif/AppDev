@@ -35,7 +35,7 @@
             android:paddingEnd="16dp"
             android:paddingBottom="16dp">
 
-            <!-- Top row: Initial badge + Job offer & Company name -->
+            <!-- Top row -->
             <LinearLayout
                 android:id="@+id/jobOfferHeaderRow_grp8"
                 android:layout_width="match_parent"
