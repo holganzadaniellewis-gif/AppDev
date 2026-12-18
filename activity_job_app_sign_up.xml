@@ -28,7 +28,6 @@
             android:paddingEnd="24dp"
             android:paddingBottom="28dp">
 
-            <!-- Logo card in top-left corner -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/logoCard_grp8"
                 android:layout_width="52dp"
@@ -48,7 +47,6 @@
 
             </androidx.cardview.widget.CardView>
 
-            <!-- Heading and subtitle -->
             <TextView
                 android:id="@+id/createAccountTitle_grp8"
                 android:layout_width="match_parent"
@@ -374,7 +372,7 @@
                 android:textSize="15sp"
                 app:cornerRadius="26dp" />
 
-            <!-- Footer prompt -->
+            <!-- Footer -->
             <LinearLayout
                 android:id="@+id/loginPromptRow_grp8"
                 android:layout_width="match_parent"
