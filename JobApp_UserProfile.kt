@@ -30,51 +30,66 @@ class JobApp_UserProfile : AppCompatActivity() {
         val txtResumeUrl = findViewById<TextView>(R.id.resumeUrlText_grp8)
         val rowLogOut = findViewById<LinearLayout>(R.id.logOutRow_grp8)
         val tabJobs = findViewById<LinearLayout>(R.id.navJobsTab_grp8)
+        val tabApplications = findViewById<LinearLayout>(R.id.navApplicationsTab_grp8)
 
-        //start auth and firestore
-        val auth = FirebaseAuth.getInstance()
+        fun updateInitials(name: String) {
+            val parts = name.trim().split("\\s+".toRegex()).filter { it.isNotEmpty() }
+            txtInitials.text = when {
+                parts.size >= 2 -> "${parts.first().first().uppercaseChar()}${parts.last().first().uppercaseChar()}"
+                parts.size == 1 -> parts.first().take(2).uppercase()
+                else -> "XX"
+            }
+        }
+
+        //start connection
         val conn = FirebaseFirestore.getInstance()
-        val currentUser = auth.currentUser
 
-        //load signed-in user details if available
-        if (currentUser != null) {
-            txtEmail.text = currentUser.email ?: "email"
-            conn.collection("tbl_users").document(currentUser.uid).get()
-                .addOnSuccessListener { doc ->
-                    if (doc != null && doc.exists()) {
-                        val fullname = doc.getString("fullname").orEmpty()
-                        val email = doc.getString("email").orEmpty()
-                        val resumeLink = doc.getString("resume_link").orEmpty()
+        //gets logged in user
+        val user = FirebaseAuth.getInstance().currentUser
+        if (user != null) {
+            val fallback = user.displayName?.takeIf { it.isNotBlank() } ?: "User"
+            txtFullName.text = fallback
+            updateInitials(fallback)
+            txtEmail.text = user.email?.takeIf { it.isNotBlank() } ?: "email"
 
-                        if (fullname.isNotEmpty()) {
-                            txtFullName.text = fullname
-                            val parts = fullname.trim().split("\\s+".toRegex())
-                            val initials = when {
-                                parts.size >= 2 -> "${parts.first().first().uppercaseChar()}${parts.last().first().uppercaseChar()}"
-                                parts.size == 1 && parts.first().isNotEmpty() -> parts.first().take(2).uppercase()
-                                else -> "XX"
-                            }
-                            txtInitials.text = initials
-                        }
-                        if (email.isNotEmpty()) {
-                            txtEmail.text = email
-                        }
-                        if (resumeLink.isNotEmpty()) {
-                            txtResumeUrl.text = resumeLink
-                        }
+            conn.collection("tbl_users").document(user.uid).get()
+                .addOnSuccessListener { profile ->
+                    val fullname = profile.getString("fullname")?.takeIf { it.isNotBlank() } ?: fallback
+                    txtFullName.text = fullname
+                    updateInitials(fullname)
+
+                    val email = profile.getString("email")?.takeIf { it.isNotBlank() }
+                    if (email != null) {
+                        txtEmail.text = email
+                    }
+
+                    val resumeLink = profile.getString("resume_link")?.takeIf { it.isNotBlank() }
+                    if (resumeLink != null) {
+                        txtResumeUrl.text = resumeLink
                     }
                 }
+        } else {
+            txtFullName.text = ""
+            txtInitials.text = "XX"
         }
 
         //redirect to job list page when Jobs is clicked
         tabJobs.setOnClickListener {
             val intent = Intent(this, JobApp_JobLists::class.java)
             startActivity(intent)
+            finish()
+        }
+
+        //redirect to applications page when Applications is clicked
+        tabApplications.setOnClickListener {
+            val intent = Intent(this, JobApp_Application::class.java)
+            startActivity(intent)
+            finish()
         }
 
         //sign out and redirect to login page when Log out is clicked
         rowLogOut.setOnClickListener {
-            auth.signOut()
+            FirebaseAuth.getInstance().signOut()
             Toast.makeText(this, "Logged out successfully", Toast.LENGTH_SHORT).show()
             val intent = Intent(this, JobApp_Login::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
