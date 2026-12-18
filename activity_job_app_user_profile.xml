@@ -8,7 +8,6 @@
     android:background="#FBF6EE"
     tools:context=".JobApp_UserProfile">
 
-    <!-- Gold accent layer sitting just below the rounded bottom of the profile header -->
     <androidx.cardview.widget.CardView
         android:id="@+id/profileGoldAccentCard_grp8"
         android:layout_width="0dp"
@@ -20,7 +19,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Top patterned brown profile header -->
+    <!-- Profile header -->
     <androidx.cardview.widget.CardView
         android:id="@+id/profileHeaderCard_grp8"
         android:layout_width="0dp"
@@ -99,17 +98,17 @@
                 android:id="@+id/profileEmailText_grp8"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:fontFamily="@font/lato_regular"
+                android:layout_marginTop="3dp"
+                android:fontFamily="@font/lato_bold"
                 android:text="email"
                 android:textColor="#E8DFD5"
-                android:textSize="12sp" />
+                android:textSize="14sp" />
 
         </LinearLayout>
 
     </androidx.cardview.widget.CardView>
 
-    <!-- Scrollable profile sections -->
+    <!-- Profile sections -->
     <ScrollView
         android:id="@+id/profileScrollView_grp8"
         android:layout_width="0dp"
@@ -205,11 +204,11 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:ellipsize="end"
-                            android:fontFamily="@font/lato_regular"
+                            android:fontFamily="@font/lato_bold"
                             android:maxLines="1"
                             android:text="resume_link"
                             android:textColor="#7A736B"
-                            android:textSize="12sp" />
+                            android:textSize="13sp" />
 
                     </LinearLayout>
 
@@ -359,7 +358,7 @@
 
             </LinearLayout>
 
-            <!-- Profile tab (active) -->
+            <!-- Profile tab -->
             <LinearLayout
                 android:id="@+id/navProfileTab_grp8"
                 android:layout_width="0dp"
