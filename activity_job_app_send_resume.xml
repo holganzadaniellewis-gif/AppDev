@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@android:color/transparent"
+    tools:context=".JobApp_SendResume">
+
+    <LinearLayout
+        android:id="@+id/sendResumeSheet_grp8"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_sheet_grp8"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <View
+            android:id="@+id/sheetHandle_grp8"
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:background="#CFC7BE" />
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/sheetTitleText_grp8"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/poppins_bold"
+            android:text="Send your resume?"
+            android:textColor="#241A12"
+            android:textSize="22sp" />
+
+        <!-- Subtitle -->
+        <TextView
+            android:id="@+id/sheetSubtitleText_grp8"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/lato_regular"
+            android:lineSpacingExtra="2dp"
+            android:text="You're applying for Job Title at Company Name."
+            android:textColor="#5E5247"
+            android:textSize="15sp" />
+
+        <!-- Resume preview card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/sheetResumeCard_grp8"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#D8CFC4"
+            app:strokeWidth="1.2dp">
+
+            <LinearLayout
+                android:id="@+id/sheetResumeRow_grp8"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="14dp">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/sheetResumeIconCard_grp8"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    app:cardBackgroundColor="#E3EFE5"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="0dp">
+
+                    <ImageView
+                        android:id="@+id/sheetResumeIcon_grp8"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        app:srcCompat="@android:drawable/ic_menu_share"
+                        app:tint="#2F6B3A" />
+
+                </androidx.cardview.widget.CardView>
+
+                <LinearLayout
+                    android:id="@+id/sheetResumeMetaColumn_grp8"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/sheetResumeLabelText_grp8"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:maxLines="1"
+                        android:text="Resume link"
+                        android:textColor="#241A12"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/sheetResumeUrlText_grp8"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/lato_bold"
+                        android:maxLines="1"
+                        android:text="drive.google.com/..."
+                        android:textColor="#7A736B"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Info notice -->
+        <LinearLayout
+            android:id="@+id/sheetInfoRow_grp8"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="top"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/sheetInfoIcon_grp8"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginEnd="8dp"
+                app:srcCompat="@android:drawable/ic_dialog_info"
+                app:tint="#5E5247" />
+
+            <TextView
+                android:id="@+id/sheetInfoText_grp8"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/lato_bold"
+                android:lineSpacingExtra="2dp"
+                android:text="The employer will see your name, email and resume link."
+                android:textColor="#5E5247"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+        <!-- Send application button -->
+        <Button
+            android:id="@+id/sheetSendButton_grp8"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="20dp"
+            android:backgroundTint="#6B4226"
+            android:fontFamily="@font/poppins_semibold"
+            android:text="Send application"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            app:cornerRadius="26dp" />
+
+        <!-- Cancel action -->
+        <TextView
+            android:id="@+id/sheetCancelButton_grp8"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/poppins_semibold"
+            android:foreground="?attr/selectableItemBackground"
+            android:paddingStart="24dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="8dp"
+            android:text="Cancel"
+            android:textColor="#2F6B3A"
+            android:textSize="15sp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
