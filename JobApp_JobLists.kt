@@ -16,6 +16,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlin.random.Random
@@ -34,7 +35,14 @@ class JobApp_JobLists : AppCompatActivity() {
         //views variables
         val vlayout = findViewById<LinearLayout>(R.id.jobListsContainer_grp8)
         val edtSearch = findViewById<EditText>(R.id.searchJobInput_grp8)
+        val tabApplications = findViewById<LinearLayout>(R.id.navApplicationsTab_grp8)
         val tabProfile = findViewById<LinearLayout>(R.id.navProfileTab_grp8)
+
+        //redirect to applications page when Applications tab is clicked
+        tabApplications.setOnClickListener {
+            val intent = Intent(this, JobApp_Application::class.java)
+            startActivity(intent)
+        }
 
         //redirect to profile page when Profile tab is clicked
         tabProfile.setOnClickListener {
@@ -190,6 +198,21 @@ class JobApp_JobLists : AppCompatActivity() {
 
         //start connection
         val conn = FirebaseFirestore.getInstance()
+
+        val txtLoggedInName = findViewById<TextView>(R.id.greetingNameText_grp8)
+        //gets logged in user
+        val user = FirebaseAuth.getInstance().currentUser
+        if (user != null) {
+            val fallback = user.displayName?.takeIf { it.isNotBlank() } ?: ""
+            txtLoggedInName.text = fallback
+            conn.collection("tbl_users").document(user.uid).get()
+                .addOnSuccessListener { profile ->
+                    txtLoggedInName.text = profile.getString("fullname")
+                        ?.takeIf { it.isNotBlank() } ?: fallback
+                }
+        } else {
+            txtLoggedInName.text = ""
+        }
 
         //query
         conn.collection("tbl_job_listings").addSnapshotListener { documents, _ ->
