@@ -45,7 +45,7 @@
 
     </LinearLayout>
 
-    <!-- Scrollable job details content -->
+    <!-- Job details content -->
     <ScrollView
         android:id="@+id/jobInfoScrollView_grp8"
         android:layout_width="0dp"
@@ -154,7 +154,7 @@
                 android:textColor="#241A12"
                 android:textSize="21sp" />
 
-            <!-- Monthly salary highlight card -->
+            <!-- Monthly salary -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/salaryHighlightCard_grp8"
                 android:layout_width="match_parent"
@@ -265,7 +265,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/sendResumeButton_grp8"
             android:layout_width="match_parent"
             android:layout_height="50dp"
