@@ -8,7 +8,6 @@
     android:background="#FBF6EE"
     tools:context=".JobApp_JobLists">
 
-    <!-- Gold accent layer sitting just below the rounded bottom of the header -->
     <androidx.cardview.widget.CardView
         android:id="@+id/headerGoldAccentCard_grp8"
         android:layout_width="0dp"
@@ -20,7 +19,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Top patterned header block -->
+    <!-- Header -->
     <androidx.cardview.widget.CardView
         android:id="@+id/jobHeaderCard_grp8"
         android:layout_width="0dp"
@@ -43,14 +42,41 @@
             android:paddingEnd="24dp"
             android:paddingBottom="16dp">
 
-            <TextView
-                android:id="@+id/greetingText_grp8"
+            <!-- Greeting -->
+            <LinearLayout
+                android:id="@+id/greetingRow_grp8"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/lato_regular"
-                android:text="Magandang umaga!"
-                android:textColor="#FBF6EE"
-                android:textSize="13sp" />
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/greetingText_grp8"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato_regular"
+                    android:text="Magandang umaga, "
+                    android:textColor="#FBF6EE"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/greetingNameText_grp8"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato_bold"
+                    android:text="name"
+                    android:textColor="#FBF6EE"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/greetingExclamation_grp8"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/lato_regular"
+                    android:text="!"
+                    android:textColor="#FBF6EE"
+                    android:textSize="15sp" />
+
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/findJobsTitle_grp8"
@@ -62,7 +88,7 @@
                 android:textColor="#FFFFFF"
                 android:textSize="24sp" />
 
-            <!-- Search bar placed higher with a tighter gap below the title -->
+            <!-- Search bar -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/searchJobCard_grp8"
                 android:layout_width="match_parent"
@@ -110,7 +136,7 @@
 
     </androidx.cardview.widget.CardView>
 
-    <!-- Job list container occupying the full space down to the bottom nav -->
+    <!-- Job list container -->
     <ScrollView
         android:id="@+id/jobListsScrollView_grp8"
         android:layout_width="0dp"
@@ -137,8 +163,6 @@
             android:paddingBottom="16dp"
             android:showDividers="middle">
 
-            <!-- Dynamic job cards are added here -->
-
         </LinearLayout>
 
     </ScrollView>
@@ -162,7 +186,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <!-- Jobs tab (active) -->
+            <!-- Jobs tab  -->
             <LinearLayout
                 android:id="@+id/navJobsTab_grp8"
                 android:layout_width="0dp"
