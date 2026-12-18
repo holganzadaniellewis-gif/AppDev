@@ -30,7 +30,6 @@ class JobApp_Login : AppCompatActivity() {
         val edtEmail = findViewById<EditText>(R.id.loginEmailInput_grp8)
         val edtPassword = findViewById<EditText>(R.id.loginPasswordInput_grp8)
         val imgTogglePassword = findViewById<ImageView>(R.id.toggleLoginPassword_grp8)
-        val txtForgotPassword = findViewById<TextView>(R.id.forgotPasswordLink_grp8)
         val btnLogIn = findViewById<Button>(R.id.logInButton_grp8)
         val btnGoogleSignIn = findViewById<LinearLayout>(R.id.googleSignInButton_grp8)
         val txtCreateOne = findViewById<TextView>(R.id.createOneLink_grp8)
